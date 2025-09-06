@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+.cleaning-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 28px auto;
+  font-family: Arial, sans-serif;
+}
+
+.cleaning-left {
+  flex: 1.7;
+}
+
+.cleaning-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cleaning-left h3 {
+  margin-top: 20px;
+  margin-bottom: 12px;
+  font-size: 2em;
+  font-weight: bold;
+}
+
+.cleaning-left ul {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.cleaning-left ul li {
+  margin-bottom: 7px;
+  line-height: 1.7;
+}
+
+.cleaning-right img {
+  width: 300px;
+  height: 600px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+.choose-cleaning-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 34px;
+  max-width: 1100px;
+  margin: 38px auto;
+  font-family: Arial, sans-serif;
+}
+
+.choose-reasons {
+  flex: 2;
+  padding-right: 6px;
+}
+
+.choose-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.choose-cleaning-layout h2 {
+  font-size: 1.12em;
+  margin-bottom: 16px;
+  font-weight: bold;
+}
+
+.choose-reasons ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 1em;
+}
+
+.choose-reasons li {
+  margin-bottom: 16px;
+  line-height: 1.45;
+}
+
+.choose-reasons strong {
+  font-weight: bold;
+}
+
+.choose-image img {
+  width: 350px;
+  height: 800;
+  object-fit: contain;
+  border-radius: 14px;
+}
+.rooms-section {
+  text-align: center;
+  margin: 32px auto;
+  max-width: 900px;
+  font-family: Arial, sans-serif;
+}
+
+.rooms-section h2 {
+  font-size: 1.13em;
+  font-weight: bold;
+  margin-bottom: 28px;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 28px 36px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.room-card img {
+  width: 300px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(36,47,101,0.10);
+  margin-bottom: 14px;
+}
+
+.room-label {
+  font-weight: bold;
+  font-size: 1.08em;
+  color: #111;
+  letter-spacing: 0.01em;
+  margin-bottom: 12px;
+}
+
+@media (max-width:750px) {
+  .rooms-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .room-card img {
+    width: 98vw;
+    height: 140px;
+    max-width: 99vw;
+  }
+}
+
+.pricing-section {
+  text-align: center;
+  margin: 40px 0 0 0;
+  font-family: Arial, sans-serif;
+}
+
+.pricing-section h2 {
+  font-size: 1.13em;
+  font-weight: bold;
+  margin-bottom: 22px;
+}
+
+.pricing-grid {
+  display: flex;
+  justify-content: center;
+  gap: 90px;
+  margin-top: 8px;
+}
+
+.pricing-card {
+  background: #f8fd07;
+  border-radius: 16px;
+  padding: 32px 32px 24px 32px;
+  box-shadow: 0 2px 13px rgba(34,34,70,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 260px;
+  
+}
+
+.plan-type {
+  font-size: 1.08em;
+  margin-bottom: 16px;
+  color: #222;
+  font-weight: 400;
+}
+
+.plan-price {
+  font-size: 1.28em;
+  font-weight: bold;
+  color: #111;
+  margin-bottom: 16px;
+}
+
+.book-btn {
+  background: #1976d2;
+  color: #111;
+  border: none;
+  border-radius: 18px;
+  padding: 9px 32px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: background 0.17s;
+  box-shadow: 0 2px 7px rgba(25,80,210,0.06);
+}
+
+.book-btn:hover {
+  background: #1566c1;
+  color: #fff;
+}
+
+@media (max-width:650px) {
+  .pricing-grid {
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+  }
+}
+
+    </style>
+</head>
+<body>
+     <!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-logo">BlueShine</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="project.html">Project</a></li>
+    </ul>
+    <div class="nav-search" style="position: relative;">
+        <input type="text" placeholder="Search Here..." id="searchField">
+        <span class="search-icon">&#128269;</span>
+        <div id="search-results" style="display:none;"></div>
+    </div>
+
+    <!-- Contact icon trigger -->
+    <img id="contactIcon" class="contact-icon" src="images/user (1).png" height="30" width="30" alt="Contact" style="cursor:pointer;">
+</nav>
+
+<!-- SIGNIN Modal -->
+<div id="signinModal" class="signin-modal">
+    <form class="signin-form">
+        <div class="signin-title">SIGNIN</div>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email ID" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">SUBMIT NOW</button>
+    </form>
+</div>
+    <!-- Banner Hero Section Start -->
+<section class="banner-hero">
+    <img src="images/bfd525390557dcc5d9206b6149448027.jpg" alt="Cleaning Banner" class="banner-img">
+    </section>
+    <h2 class="text"> "Because your home deserves more than <br> just clean.<br>
+  We bring comfort, care, and shine to <br> every room."</h2>
+  <section class="banner-hero">
+    <img src="images/77e57e5a09caf5d188cfbf02502154c6.jpg" alt="Cleaning Banner" class="banner-img">
+    </section>
+    <h2 class="text">Residential Cleaning</h2>
+
+    <div class="cleaning-layout">
+  <div class="cleaning-left">
+    <p>
+      Life is busy, and your time is precious. Let us take care of the cleaning so you can enjoy a fresh, spotless living space without the hassle. Our residential cleaning services are tailored to fit your unique needs, delivering the highest standards of cleanliness and care.
+    </p>
+    <h3>Residential Cleaning Services List</h3>
+    <ul>
+      <li>Dusting surfaces, furniture, and decor</li>
+      <li>Vacuuming and mopping floors</li>
+      <li>Wiping down countertops and tabletops</li>
+      <li>Cleaning and sanitizing bathrooms (toilets, sinks, showers, tubs)</li>
+      <li>Cleaning and sanitizing kitchen surfaces (stovetops, sinks, and appliances)</li>
+      <li>Emptying trash bins and replacing liners</li>
+      <li>Cleaning mirrors and glass surfaces</li>
+      <li>Tidying up and organizing as needed</li>
+    </ul>
+  </div>
+  <div class="cleaning-right">
+    <img src="images/d27d1d6e6da0fb86d497d1e40db628e3.jpg" alt="Cleaning staff with supplies">
+  </div>
+</div>
+
+<div class="choose-cleaning-layout">
+  <div class="choose-reasons">
+    <h2>Why Choose Our Residential Cleaning Services?</h2>
+    <ol>
+      <li><strong>Experienced and Trusted Team:</strong> Our cleaners are fully trained, background-checked, <br>and committed to delivering exceptional results</li>
+      <li><strong>Customizable Cleaning Plans:</strong> Choose from one-time deep cleaning, weekly, biweekly, <br>or monthly service options to suit your needs and budget.</li>
+      <li><strong>Eco-Friendly Cleaning Products:</strong> We prioritize the health of your family and the environment <br>by using safe, non-toxic cleaning solutions.</li>
+      <li><strong>Attention to Detail:</strong> From dusting high shelves to scrubbing tile grout,<br> we leave no spot untouched.</li>
+    </ol>
+  </div>
+  <div class="choose-image">
+    <img src="images/c6166515706bd5ec769d52ae5237abfd.jpg" alt="Cleaning staff with supplies">
+  </div>
+</div>
+
+<section class="rooms-section">
+  <h2>Our Comprehensive Cleaning Services Include</h2>
+  <div class="rooms-grid">
+    <div class="room-card">
+      <img src="images/f8056c57c9ffb47eaa9f0c604c40697d.jpg" alt="Living Room">
+      <div class="room-label">LIVING ROOMS</div>
+    </div>
+    <div class="room-card">
+      <img src="images/0c417e585a7d074313e130065809f452.jpg" alt="Bedroom">
+      <div class="room-label">BEDROOMS</div>
+    </div>
+    <div class="room-card">
+      <img src="images/235b470ec6e080719f1b3a00a6941545.jpg" alt="Kitchen">
+      <div class="room-label">KITCHEN</div>
+    </div>
+    <div class="room-card">
+      <img src="images/6f7eab18fcf363c66948abcb65dccbbc.jpg" alt="Bathroom">
+      <div class="room-label">BATHROOM</div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <h2>Pricing Plans</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-type">One Time or Monthly</div>
+      <div class="plan-price">Rs 1000 /Hour/Cleaner</div>
+      <button class="book-btn">BOOK NOW</button>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-type">Recurring (Weekly, Biweekly)</div>
+      <div class="plan-price">Rs 900 /Hour/Cleaner</div>
+      <button class="book-btn">BOOK NOW</button>
+    </div>
+  </div>
+</section>
+
+<!--footer-->
+   <footer class="main-footer">
+  <div class="footer-header">
+    <img src="images/logoi.PNG" alt="Blueshine logo" class="footer-logo">
+    <div>
+      <span class="footer-company"><strong>Blueshine</strong></span><br>
+      <span class="footer-ltd">2025 Blueshine Limited</span>
+    </div>
+  </div>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Blueshine corporate</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Team</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact us</h4>
+      <ul>
+        <li><a href="#">Help & Support</a></li>
+        <li><a href="#">Partner with us</a></li>
+        <li><a href="#">Ride with us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Available in</h4>
+      <ul>
+        <li>Coimbatore</li>
+        <li>Bengaluru</li>
+        <li>Chennai</li>
+        <li>Kolkata</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Terms& Conditions</a></li>
+        <li><a href="#">Cookie policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#">Location</a></li>
+        <li><a href="#">Email</a></li>
+        <li><a href="#">Social Media</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="#"><img src="images/instagram.png" alt="Instagram" class="social-icon"></a>
+        <a href="#"><img src="images/facebook.png" alt="Facebook" class="social-icon"></a>
+        <a href="#"><img src="images/whatsapp.png" alt="Whatsapp" class="social-icon"></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>For better experience , download the app now</span>
+    <div class="footer-apps">
+      <a href="#"><img src="images/google-play.png" alt="Google Play" class="app-icon">Get it on<br>Google play</a>
+      <a href="#"><img src="images/apple.png" alt="App Store" class="app-icon">Download on the<br>App Store</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  //search
+document.getElementById('searchField').addEventListener('keyup', function(event) {
+    const query = event.target.value;
+    const resultsBox = document.getElementById('search-results');
+    if (query.length > 0) {
+        resultsBox.style.display = 'block';
+        resultsBox.textContent = '| Type here to search';
+    } else {
+        resultsBox.style.display = 'none';
+    }
+});
+//contact
+const contactIcon = document.getElementById('contactIcon');
+const signinModal = document.getElementById('signinModal');
+
+contactIcon.onclick = function(e) {
+  signinModal.style.display = 'flex';
+};
+// Hide modal when clicking outside the form
+window.onclick = function(e) {
+  if (e.target === signinModal) {
+    signinModal.style.display = 'none';
+  }
+};
+// Optional: prevent modal close on inside click
+document.querySelector('.signin-form').onclick = function(e) {
+  e.stopPropagation();
+};
+</script>
+
+</body>
+</html>

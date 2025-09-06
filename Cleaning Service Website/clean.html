@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+.service-info {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      gap: 20px;
+    }
+
+    .service-info div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-info strong {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    /* Responsive for small screens */
+    @media (max-width: 768px) {
+      .service-info {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .service-info {
+        grid-template-columns: 1fr;
+      }
+    }
+     .comparison-section {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 42px;
+      margin-top: 32px;
+    }
+    .comparison-block {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 6px 32px rgba(0,0,0,0.12);
+      padding: 40px;
+      width: 340px;
+      max-width: 95vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .comparison-title {
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .comparison-image {
+      border-radius: 16px;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+    @media (max-width: 800px) {
+      .comparison-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+      .comparison-block {
+        width: 92vw;
+        max-width: 420px;
+      }
+    }
+     .overview-container {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 32px;
+      margin: 28px 0;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .overview-text {
+      flex: 1 1 0;
+      min-width: 260px;
+    }
+    .overview-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 1.09em;
+    }
+    .overview-image {
+      flex: 0 0 260px;
+      max-width: 282px;
+      border-radius: 12px;
+      object-fit: cover;
+      height: 170px;
+      background: #eee;
+    }
+    @media (max-width: 680px) {
+      .overview-container {
+        flex-direction: column;
+        gap: 18px;
+      }
+      .overview-image {
+        width: 96vw;
+        max-width: 340px;
+        height: 180px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+     .cs-section {
+      display: flex;
+      flex-direction: row;
+      gap: 42px;
+      justify-content: center;
+      max-width: 900px;
+      margin: 32px auto 0 auto;
+    }
+    .cs-column {
+      flex: 1 1 0;
+      min-width: 240px;
+    }
+    .cs-heading {
+      font-weight: 600;
+      font-size: 1.09em;
+      margin-bottom: 13px;
+      text-align: center;
+    }
+    .cs-list {
+      margin: 0;
+      padding-left: 24px;
+      font-size: 1em;
+      line-height: 1.75;
+    }
+    @media (max-width: 670px) {
+      .cs-section {
+        flex-direction: column;
+        gap: 22px;
+      }
+      .cs-column {
+        width: 95vw;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+     .testimonial-container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      max-width: 900px;
+      margin: 38px auto 0 auto;
+    }
+    .testimonial-text {
+      flex: 1 1 0;
+      min-width: 250px;
+      text-align: left;
+    }
+    .testimonial-title {
+      font-weight: 700;
+      font-size: 1.15em;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .testimonial-quote {
+      font-size: 1em;
+      line-height: 1.7;
+      margin-bottom: 9px;
+    }
+    .testimonial-image {
+      flex: 0 0 240px;
+      max-width: 270px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: #eee;
+    }
+    @media (max-width: 680px) {
+      .testimonial-container {
+        flex-direction: column;
+        gap: 24px;
+      }
+      .testimonial-image {
+        width: 96vw;
+        max-width: 340px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .testimonial-title {
+        text-align: center;
+      }
+      .testimonial-text {
+        text-align: center;
+      }
+    }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-logo">BlueShine</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="project.html">Project</a></li>
+    </ul>
+    <div class="nav-search" style="position: relative;">
+        <input type="text" placeholder="Search Here..." id="searchField">
+        <span class="search-icon">&#128269;</span>
+        <div id="search-results" style="display:none;"></div>
+    </div>
+
+    <!-- Contact icon trigger -->
+    <img id="contactIcon" class="contact-icon" src="images/user (1).png" height="30" width="30" alt="Contact" style="cursor:pointer;">
+</nav>
+
+<!-- SIGNIN Modal -->
+<div id="signinModal" class="signin-modal">
+    <form class="signin-form">
+        <div class="signin-title">SIGNIN</div>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email ID" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">SUBMIT NOW</button>
+    </form>
+</div>
+    <!-- Banner Hero Section Start -->
+<section class="banner-hero">
+    <img src="images/119144d35c8aa204f65f569757c8b0db.jpg" alt="Cleaning Banner" class="banner-img">
+    </section>
+    <h2 class="text">“From Start to Shine.<br>Our Work Speaks throug spotless results.”</h2>
+<!---->
+     <div class="service-info">
+    <div>
+      <strong>Client</strong>
+      <span>The Alvarez Family</span>
+    </div>
+    <div>
+      <strong>Location</strong>
+      <span>Single-Family Home</span>
+    </div>
+    <div>
+      <strong>Service Type</strong>
+      <span>One-Time Deep Cleaning</span>
+    </div>
+    <div>
+      <strong>Duration</strong>
+      <span>8 Hours (Team of 4 Professionals)</span>
+    </div>
+  </div>
+<!---->
+   <div class="comparison-section">
+    <div class="comparison-block">
+      <div class="comparison-title">BEFORE</div>
+      <img class="comparison-image" src="images/32621a0ec183b6d8b70a179649b246a4.jpg" alt="Before">
+    </div>
+    <div class="comparison-block">
+      <div class="comparison-title">AFTER</div>
+      <img class="comparison-image" src="images/7769f4c2554add7d57b76e51a93f5183.jpg" alt="After">
+    </div>
+  </div>
+  <!---->
+   <div class="overview-container">
+    <div class="overview-text">
+      <div class="overview-title">Project Overview</div>
+      <div>
+        The Alvarez family, a busy household with two young children and a large dog, reached out for a one-time deep cleaning service to prepare their home for a family reunion. Over time, regular cleaning tasks had fallen behind due to their demanding schedules, resulting in noticeable dirt, grime, and clutter accumulation in key areas.
+      </div>
+    </div>
+    <img class="overview-image" src="images/94825dc134dae7416bf20db9de616054.jpg" alt="Person holding cleaning products">
+  </div>
+  <!---->
+  <div class="cs-section">
+    <div class="cs-column">
+      <div class="cs-heading">Challenges</div>
+      <ul class="cs-list">
+        <li>Cluttered space with poor organization</li>
+        <li>Outdated or mismatched furniture</li>
+        <li>Dull, stained, or damaged walls</li>
+        <li>Insufficient or harsh lighting</li>
+        <li>Worn-out bedding, curtains, or rugs</li>
+        <li>Lack of personal style or warmth</li>
+      </ul>
+    </div>
+    <div class="cs-column">
+      <div class="cs-heading">Solutions</div>
+      <ul class="cs-list">
+        <li>Declutter and introduce smart storage (under-bed drawers, shelves, multipurpose furniture)</li>
+        <li>Repaint, refinish, or replace key furniture pieces for a cohesive look</li>
+        <li>Apply fresh paint or wallpaper to brighten and refresh the walls</li>
+        <li>Install layered lighting: ceiling lights, bedside lamps, and ambient accents</li>
+        <li>Replace textiles with coordinated, modern bedding, curtains, and rugs</li>
+        <li>Add decor like artwork, plants, mirrors, or personal touches to bring the room to life</li>
+      </ul>
+    </div>
+  </div>
+  <!---->
+   <div class="testimonial-container">
+    <div class="testimonial-text">
+      <div class="testimonial-title">Our Service</div>
+      <div class="testimonial-quote">
+        "Absolutely love this service. They're prompt, thorough, and <br> friendly. I can trust them to clean my home exactly <br> how I want it. Plus, they're affordable <br> and use safe, green products." <br><b>John Alvarez</b>
+      </div>
+    </div>
+    <img class="testimonial-image" src="images/7f1b7968dcd4a85139a34995c340fd3a.jpg" alt="Person seated giving thumbs up">
+  </div>
+
+    <!--footer-->
+   <footer class="main-footer">
+  <div class="footer-header">
+    <img src="images/logoi.PNG" alt="Blueshine logo" class="footer-logo">
+    <div>
+      <span class="footer-company"><strong>Blueshine</strong></span><br>
+      <span class="footer-ltd">2025 Blueshine Limited</span>
+    </div>
+  </div>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Blueshine corporate</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Team</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact us</h4>
+      <ul>
+        <li><a href="#">Help & Support</a></li>
+        <li><a href="#">Partner with us</a></li>
+        <li><a href="#">Ride with us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Available in</h4>
+      <ul>
+        <li>Coimbatore</li>
+        <li>Bengaluru</li>
+        <li>Chennai</li>
+        <li>Kolkata</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Terms& Conditions</a></li>
+        <li><a href="#">Cookie policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#">Location</a></li>
+        <li><a href="#">Email</a></li>
+        <li><a href="#">Social Media</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="#"><img src="images/instagram.png" alt="Instagram" class="social-icon"></a>
+        <a href="#"><img src="images/facebook.png" alt="Facebook" class="social-icon"></a>
+        <a href="#"><img src="images/whatsapp.png" alt="Whatsapp" class="social-icon"></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>For better experience , download the app now</span>
+    <div class="footer-apps">
+      <a href="#"><img src="images/google-play.png" alt="Google Play" class="app-icon">Get it on<br>Google play</a>
+      <a href="#"><img src="images/apple.png" alt="App Store" class="app-icon">Download on the<br>App Store</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  //search
+document.getElementById('searchField').addEventListener('keyup', function(event) {
+    const query = event.target.value;
+    const resultsBox = document.getElementById('search-results');
+    if (query.length > 0) {
+        resultsBox.style.display = 'block';
+        resultsBox.textContent = '| Type here to search';
+    } else {
+        resultsBox.style.display = 'none';
+    }
+});
+//contact
+const contactIcon = document.getElementById('contactIcon');
+const signinModal = document.getElementById('signinModal');
+
+contactIcon.onclick = function(e) {
+  signinModal.style.display = 'flex';
+};
+// Hide modal when clicking outside the form
+window.onclick = function(e) {
+  if (e.target === signinModal) {
+    signinModal.style.display = 'none';
+  }
+};
+// Optional: prevent modal close on inside click
+document.querySelector('.signin-form').onclick = function(e) {
+  e.stopPropagation();
+};
+</script>
+
+</body>
+</html>

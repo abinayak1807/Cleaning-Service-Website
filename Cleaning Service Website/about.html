@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .how-work {
+  text-align: center;
+  margin: 30px auto 0 auto;
+}
+
+.how-work h3 {
+  font-size: 1.17em;
+  margin-bottom: 18px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.how-row {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+}
+
+.how-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 110px;
+}
+
+.how-step img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid #e6e9ed;
+  box-shadow: 0 2px 8px rgba(30,70,160,0.07);
+  margin-bottom: 7px;
+  padding: 8px;
+}
+
+.how-step p {
+  margin: 0;
+  color: #222;
+  font-size: 0.97em;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .how-row {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .how-step {
+    width: 85px;
+  }
+  .how-step img {
+    width: 60px;
+    height: 60px;
+    padding: 4px;
+  }
+}
+ .whychoose-section {
+  max-width: 1100px;
+  margin: 32px auto 0 auto;
+  padding: 0 18px;
+}
+
+.whychoose-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.whychoose-left {
+  flex: 2 1 420px;
+}
+
+.whychoose-left h3 {
+  font-size: 1.13em;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.why-reasons {
+  list-style: decimal inside;
+  padding-left: 0;
+  margin: 0;
+}
+
+.why-reasons li {
+  margin-bottom: 16px;
+  font-size: 1.03em;
+  color: #232425;
+  line-height: 1.55;
+}
+
+.why-reasons strong {
+  font-weight: 600;
+  color: #174fae;
+}
+
+.whychoose-right {
+  flex: 1 1 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.why-img1 {
+  width: 290px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(30,70,160,0.10);
+  margin-left: 50px;
+  margin-bottom: 50px;
+}
+.why-img2 {
+  width: 290px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(30,70,160,0.10);
+  margin-right: 150px;
+  margin-bottom: 50px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .whychoose-row {
+    flex-direction: column;
+    gap: 28px;
+  }
+  .whychoose-right {
+    flex-direction: row;
+    gap: 16px;
+    justify-content: center;
+  }
+  .why-img {
+    width: 130px;
+    height: 80px;
+  }
+}
+.three-image-grid {
+  display: flex;
+  justify-content: center;
+  gap: 90px;
+  margin: 44px 0 0 0;
+}
+
+.grid-left, .grid-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.grid-left img {
+  width: 240px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 2px 14px rgba(34,78,163,0.10);
+}
+
+.grid-right img {
+  width: 240px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 26px;
+  box-shadow: 0 2px 14px rgba(34,78,163,0.10);
+}
+
+.grid-right img:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive for mobile */
+@media (max-width: 900px) {
+  .three-image-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+  .grid-left img,
+  .grid-right img {
+    width: 90vw;
+    height: 90px;
+  }
+  .grid-right img {
+    margin-bottom: 14px;
+  }
+}
+
+
+
+    </style>
+</head>
+<body>
+   <!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-logo">BlueShine</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="project.html">Project</a></li>
+    </ul>
+    <div class="nav-search" style="position: relative;">
+        <input type="text" placeholder="Search Here..." id="searchField">
+        <span class="search-icon">&#128269;</span>
+        <div id="search-results" style="display:none;"></div>
+    </div>
+
+    <!-- Contact icon trigger -->
+    <img id="contactIcon" class="contact-icon" src="images/user (1).png" height="30" width="30" alt="Contact" style="cursor:pointer;">
+</nav>
+
+<!-- SIGNIN Modal -->
+<div id="signinModal" class="signin-modal">
+    <form class="signin-form">
+        <div class="signin-title">SIGNIN</div>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email ID" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" onclick="window.location.href='index.html'">SUBMIT NOW</button>
+    </form>
+</div>
+    
+    <!-- Banner Hero Section Start -->
+<section class="banner-hero">
+    <img src="images/437809e6d9d03266446439f4de830ccb.jpg" alt="Cleaning Banner" class="banner-img">
+    </section>
+    <h2 class="text">“More than just clean — BlueShine clean.<br>Where quality meets care.”</h2>
+   <!--2-->
+    <div class="about-row">
+  <div class="about-content">
+    <h3>About BlueShine<br>Bringing Clean, Comfort, and Care Together</h3>
+    <p>
+      We are a team of passionate cleaning experts who <br>
+      take pride in delivering the highest standard of service.<br>
+      With years of experience in the industry, <br>
+      we've perfected our cleaning methods to ensure <br>
+      every job is done right.
+    </p>
+  </div>
+  <img src="images/86eaa1f76c1e8fd33cc12be0f0b56c6d.jpg" alt="Small Cleaning Image" class="img-small">
+</div>
+<div class="image-row">
+    <img src="images/4a47ff7fb8bedfbe22087b355401b7b4.jpg" alt="Small Cleaning" class="img-smalll">
+    <img src="images/fa310266a385f21b3c8996e2e9a71822.jpg" alt="Medium Cleaning" class="img-medium">
+    <img src="images/34aea40d91af2b2f47ea7ef7b2a12de4.jpg" alt="Large Cleaning" class="img-largee">
+</div>
+<!--how its work-->
+<section class="how-work">
+  <h3>HOW IT WORK</h3>
+  <div class="how-row">
+    <div class="how-step">
+      <img src="images/download (3).png" alt="Select Service">
+      <p>Select your Service</p>
+    </div>
+    <div class="how-step">
+      <img src="images/download (4).png" alt="Provide Details">
+      <p>Provide Details</p>
+    </div>
+    <div class="how-step">
+      <img src="images/download (5).png" alt="Get Cleaner">
+      <p>Get Professional Cleaner</p>
+    </div>
+    <div class="how-step">
+      <img src="images/download (6).png" alt="Pay Securely">
+      <p>Pay Securely</p>
+    </div>
+    <div class="how-step">
+      <img src="images/download (7).png" alt="Relax and Enjoy">
+      <p>Relax & Enjoy</p>
+    </div>
+  </div>
+</section>
+ <section class="whychoose-section">
+  <div class="whychoose-row">
+    <div class="whychoose-left">
+      <h3>Why Choose BlueShine?</h3>
+      <ol class="why-reasons">
+        <li>
+          <strong>Trusted Professionals</strong><br>
+          Our team is fully vetted, trained, and committed to the highest standards of care.
+        </li>
+        <li>
+          <strong>Spotless Results, Every Time</strong><br>
+          From top to bottom, we clean with precision and pride.
+        </li>
+        <li>
+          <strong>Customized Cleaning Plans</strong><br>
+          Flexible services tailored to fit your schedule and needs.
+        </li>
+        <li>
+          <strong>Eco-Friendly Products</strong><br>
+          Safe for your family, pets, and the environment.
+        </li>
+        <li>
+          <strong>Reliable &amp; Punctual</strong><br>
+          We show up on time and deliver what we promise — no shortcuts.
+        </li>
+        <li>
+          <strong>Transparent Pricing</strong><br>
+          No hidden fees, just honest service and clear communication.
+        </li>
+      </ol>
+    </div>
+    <div class="whychoose-right">
+      <img src="images/21f217cc8bb59a4d921a6049072e28c7.jpg" alt="Cleaning Team" class="why-img1">
+      <img src="images/313ffb715082522422656d9f871b1121.jpg" alt="Professional Cleaners" class="why-img2">
+    </div>
+  </div>
+</section>
+<section class="three-image-grid">
+  <div class="grid-left">
+    <img src="images/a85ff80d96580c6569c55dfa6dd1c9cb.jpg" alt="Left Cleaning Team">
+  </div>
+  <div class="grid-right">
+    <img src="images/54543d429f2a38f626d5094fa1e3c41e.jpg" alt="Top Right Cleaning Team">
+    <img src="images/da9aa19444562c4fe831e75988103b03.jpg" alt="Bottom Right Cleaning Team">
+  </div>
+</section>
+<!--trust us-->
+<section class="reasons-section">
+  <div class="reasons-row">
+    <div class="reasons-left">
+      <h3>Top Six Reasons to Trust Us</h3>
+      <ul>
+        <li>Our experienced staff deliver impeccable results with attention to detail.</li>
+        <li>We tailor our services to meet your unique needs and preferences.</li>
+        <li>Safe and sustainable cleaning solutions for home and environment.</li>
+        <li>Punctual, dependable, and fully vetted professionals you can trust.</li>
+        <li>We're not done until you're happy — your satisfaction is our priority!</li>
+        <li>Transparent pricing that fits your budget, with no surprises.</li>
+      </ul>
+    </div>
+    <div class="reasons-right">
+      <img src="images/ceffc9c611b12ed83db04631bec085b6.jpg" alt="Cleaning in action">
+    </div>
+  </div>
+</section>
+<!--video tour-->
+  <section class="video-tour">
+  <div class="video-row">
+    <div class="video-left">
+        <iframe width="360" height="305" src="https://www.youtube.com/embed/IJCEpbIHTa8?si=3sEw9zJqlo0SI2oX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-right">
+      <p class="video-label">Video Tour</p>
+      <h3>Shine Brighter with Our Expert Touch</h3>
+      <p>
+        We are a team of passionate cleaning experts who take pride in delivering the highest standard of service. With years of experience in the industry, we've perfected our cleaning methods to ensure every job is done right.
+      </p>
+      <button class="book-btn" onclick="window.location.href='booking.html'">Book Service Now</button>
+    </div>
+  </div>
+</section>
+<!--footer-->
+   <footer class="main-footer">
+  <div class="footer-header">
+    <img src="images/logoi.PNG" alt="Blueshine logo" class="footer-logo">
+    <div>
+      <span class="footer-company"><strong>Blueshine</strong></span><br>
+      <span class="footer-ltd">2025 Blueshine Limited</span>
+    </div>
+  </div>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Blueshine corporate</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Team</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact us</h4>
+      <ul>
+        <li><a href="#">Help & Support</a></li>
+        <li><a href="#">Partner with us</a></li>
+        <li><a href="#">Ride with us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Available in</h4>
+      <ul>
+        <li>Coimbatore</li>
+        <li>Bengaluru</li>
+        <li>Chennai</li>
+        <li>Kolkata</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Terms& Conditions</a></li>
+        <li><a href="#">Cookie policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#">Location</a></li>
+        <li><a href="#">Email</a></li>
+        <li><a href="#">Social Media</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="#"><img src="images/instagram.png" alt="Instagram" class="social-icon"></a>
+        <a href="#"><img src="images/facebook.png" alt="Facebook" class="social-icon"></a>
+        <a href="#"><img src="images/whatsapp.png" alt="Whatsapp" class="social-icon"></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>For better experience , download the app now</span>
+    <div class="footer-apps">
+      <a href="#"><img src="images/google-play.png" alt="Google Play" class="app-icon">Get it on<br>Google play</a>
+      <a href="#"><img src="images/apple.png" alt="App Store" class="app-icon">Download on the<br>App Store</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+document.getElementById('searchField').addEventListener('keyup', function(event) {
+    const query = event.target.value;
+    const resultsBox = document.getElementById('search-results');
+    if (query.length > 0) {
+        resultsBox.style.display = 'block';
+        resultsBox.textContent = '| Type here to search';
+    } else {
+        resultsBox.style.display = 'none';
+    }
+});
+
+const contactIcon = document.getElementById('contactIcon');
+const signinModal = document.getElementById('signinModal');
+
+contactIcon.onclick = function(e) {
+  signinModal.style.display = 'flex';
+};
+// Hide modal when clicking outside the form
+window.onclick = function(e) {
+  if (e.target === signinModal) {
+    signinModal.style.display = 'none';
+  }
+};
+// Optional: prevent modal close on inside click
+document.querySelector('.signin-form').onclick = function(e) {
+  e.stopPropagation();
+};
+</script>
+<script src="script.js"></script>
+</body>
+</html>
